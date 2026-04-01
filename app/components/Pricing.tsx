@@ -21,7 +21,7 @@ interface PricingPlan {
 const plans: PricingPlan[] = [
   {
     name: "Базовий",
-    price: "4 900",
+    price: "5 400",
     oldPrice: "8 000",
     features: [
       { text: "Доступ до матеріалів на 1 місяць", included: true },
@@ -36,7 +36,7 @@ const plans: PricingPlan[] = [
   },
   {
     name: "Преміум",
-    price: "8 100",
+    price: "8 600",
     oldPrice: "13 000",
     features: [
       { text: "Доступ до матеріалів на 2 місяці", included: true },
@@ -51,7 +51,7 @@ const plans: PricingPlan[] = [
   },
   {
     name: "Ультра",
-    price: "11 500",
+    price: "12 000",
     oldPrice: "16 500",
     features: [
       { text: "Доступ до матеріалів на 3 місяці", included: true },
@@ -133,7 +133,7 @@ export default function Pricing() {
         <div className={styles.urgencyBlock}>
           <p className={styles.urgencyTitle}>Встигни забронювати місце за вигідною ціною!</p>
           <p className={styles.urgencyText}>
-            🔥 Ціна актуальна лише до <strong>1 квітня</strong>. Прямо зараз діє максимальна знижка,
+            🔥 Ціна актуальна лише до <strong>8 квітня</strong>. Прямо зараз діє максимальна знижка,
             але вартість зростає щотижня. Чим ближче до старту — тим вища ціна.
           </p>
           <p className={styles.bookingHighlight}>
