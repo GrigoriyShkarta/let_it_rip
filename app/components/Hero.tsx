@@ -35,6 +35,10 @@ export default function Hero() {
       </div>
 
       <div className={styles.content}>
+        <button className={styles.bfBanner} onClick={scrollToPrice} type="button">
+          <span className={styles.bfDot} />
+          <span>BLACK FRIDAY · Знижки до -54%</span>
+        </button>
         <p className={styles.tagline}>Онлайн-курс з екстремального вокалу</p>
         <h1 className={styles.title}>LET IT RIP</h1>
         <p className={styles.subtitle}>
@@ -45,7 +49,7 @@ export default function Hero() {
           про яку мріє кожен вокаліст
         </p>
 
-        <div className={styles.meta}>
+        {/* <div className={styles.meta}>
           <div className={styles.metaItem}>
             <span className={styles.metaLabel}>Старт</span>
             <span className={styles.metaValue}>20 квітня</span>
@@ -54,7 +58,7 @@ export default function Hero() {
             <span className={styles.metaLabel}>Тривалість</span>
             <span className={styles.metaValue}>4 тижні</span>
           </div>
-        </div>
+        </div> */}
 
         <button className={styles.cta} onClick={scrollToPrice}>
           Обрати тариф

@@ -12,6 +12,7 @@ interface PricingPlan {
   name: string;
   price: string;
   oldPrice: string;
+  discountBadge?: string;
   features: PricingFeature[];
   accent: boolean;
   vip?: boolean;
@@ -21,14 +22,15 @@ interface PricingPlan {
 const plans: PricingPlan[] = [
   {
     name: "Базовий",
-    price: "5 400",
+    price: "4 900",
     oldPrice: "8 000",
+    discountBadge: "-39%",
     features: [
       { text: "Доступ до матеріалів на 1 місяць", included: true },
       { text: "Усі відеоуроки в записі", included: true },
       { text: "PDF-конспекти до кожного уроку", included: true },
       { text: "Авторські вправи в метал-стилі", included: true },
-      { text: "Груповий дзвінок наприкінці курсу", included: false },
+      // { text: "Груповий дзвінок наприкінці курсу", included: false },
       { text: "Перевірка завдань та зворотний зв'язок", included: false },
       { text: "Сертифікат про проходження", included: false },
     ],
@@ -36,20 +38,21 @@ const plans: PricingPlan[] = [
   },
   {
     name: "Преміум",
-    price: "8 600",
+    price: "6 000",
     oldPrice: "13 000",
+    discountBadge: "-54%",
     features: [
       { text: "Доступ до матеріалів на 2 місяці", included: true },
       { text: "Усі відеоуроки в записі", included: true },
       { text: "PDF-конспекти до кожного уроку", included: true },
       { text: "Авторські вправи в метал-стилі", included: true },
-      { text: "Груповий дзвінок наприкінці курсу", included: true },
+      // { text: "Груповий дзвінок наприкінці курсу", included: true },
       { text: "Перевірка завдань та зворотний зв'язок", included: true },
       { text: "Сертифікат про проходження", included: true },
     ],
     accent: true,
   },
-  {
+  /* {
     name: "Ультра",
     price: "12 000",
     oldPrice: "16 500",
@@ -58,7 +61,7 @@ const plans: PricingPlan[] = [
       { text: "Усі відеоуроки в записі", included: true },
       { text: "PDF-конспекти до кожного уроку", included: true },
       { text: "Авторські вправи в метал-стилі", included: true },
-      { text: "Груповий дзвінок наприкінці курсу", included: true },
+      // { text: "Груповий дзвінок наприкінці курсу", included: true },
       { text: "Перевірка завдань та зворотний зв'язок", included: true },
       { text: "Сертифікат про проходження", included: true },
       { text: "2 персональні онлайн-сесії: точковий розбір твого голосу та технік", included: true, highlight: true },
@@ -66,7 +69,7 @@ const plans: PricingPlan[] = [
     accent: false,
     vip: true,
     spotsLimit: "Лише 5 місць",
-  },
+  }, */
 ];
 
 export default function Pricing() {
@@ -74,6 +77,20 @@ export default function Pricing() {
     <section className={`section ${styles.pricing}`} id="pricing">
       <div className="section-container">
         <h2 className="section-title">Обери свій тариф</h2>
+
+        <div className={styles.blackFridayBanner}>
+          <div className={styles.bfBadge}>
+            <span className={styles.bfDot} />
+            BLACK FRIDAY · ЧОРНА П&apos;ЯТНИЦЯ
+          </div>
+          <p className={styles.bfHeadline}>
+            Святкові знижки <span className={styles.bfHighlight}>до -54%</span> на курс
+          </p>
+          <p className={styles.bfSubtext}>
+            Встигни забрати тариф за найвигіднішою ціною року — пропозиція обмежена
+          </p>
+        </div>
+
         <div className={styles.grid}>
           {plans.map((plan, i) => (
             <div
@@ -93,12 +110,18 @@ export default function Pricing() {
               
               <div className={styles.priceContainer}>
                 {plan.oldPrice && (
-                  <span className={styles.oldPrice}>{plan.oldPrice} грн</span>
+                  <div className={styles.oldPriceRow}>
+                    <span className={styles.oldPrice}>{plan.oldPrice} грн</span>
+                    {plan.discountBadge && (
+                      <span className={styles.discountPill}>{plan.discountBadge}</span>
+                    )}
+                  </div>
                 )}
                 <div className={styles.priceBlock}>
                   <span className={styles.price}>{plan.price}</span>
                   <span className={styles.currency}>грн</span>
                 </div>
+                <span className={styles.bfPriceTag}>Ціна Чорної п&apos;ятниці</span>
               </div>
 
               <ul className={styles.features}>
@@ -130,7 +153,7 @@ export default function Pricing() {
           ))}
         </div>
 
-        <div className={styles.urgencyBlock}>
+        {/* <div className={styles.urgencyBlock}>
           <p className={styles.urgencyTitle}>Встигни забронювати місце за вигідною ціною!</p>
           <p className={styles.urgencyText}>
             🔥 Ціна актуальна лише до <strong>8 квітня</strong>. Прямо зараз діє максимальна знижка,
@@ -141,7 +164,6 @@ export default function Pricing() {
             <strong>Забронюй місце всього за 1000 грн</strong> та заморозь поточну вигідну ціну для себе!
             <br />Залишок суми сплачується до 17 квітня.
           </p>
-          {/* <p className={styles.bookingHighlight}>Залишок суми сплачується до 17 квітня</p> */}
           <a
             href="https://t.me/yana_vocalcoach"
             target="_blank"
@@ -150,7 +172,7 @@ export default function Pricing() {
           >
             Забронювати місце
           </a>
-        </div>
+        </div> */}
 
         <div className={styles.contactTeacher}>
           <p className={styles.contactTitle}>Залишилися питання?</p>
@@ -170,7 +192,7 @@ export default function Pricing() {
         </div>
 
         <p className={styles.note}>
-          🎬 Усі уроки в записі · 📅 Старт 20 квітня
+          🎬 Усі уроки в записі{/* · 📅 Старт 20 квітня */}
         </p>
       </div>
     </section>

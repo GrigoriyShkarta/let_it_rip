@@ -36,7 +36,7 @@ const weeks = [
     title: "Застосування продувного дісторшину та завершення курсу",
     items: [
       "Впровадження техніки продувний дісторшн у реальну пісню",
-      "Фінальний груповий дзвінок — відповіді на питання та практика",
+      // "Фінальний груповий дзвінок — відповіді на питання та практика",
       "Підведення підсумків та отримання сертифікатів",
     ],
   },
@@ -51,7 +51,7 @@ export default function Program() {
           {weeks.map((w, i) => (
             <div className={styles.weekCard} key={i}>
               <div className={styles.weekBadge}>
-                <span className={styles.weekNumber}>Тиждень {w.week}</span>
+                <span className={styles.weekNumber}>Модуль {w.week}</span>
               </div>
               <div className={styles.weekContent}>
                 <h3 className={styles.weekTitle}>{w.title}</h3>
