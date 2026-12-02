@@ -12,7 +12,6 @@ interface PricingPlan {
   name: string;
   price: string;
   oldPrice: string;
-  discountBadge?: string;
   features: PricingFeature[];
   accent: boolean;
   vip?: boolean;
@@ -22,9 +21,8 @@ interface PricingPlan {
 const plans: PricingPlan[] = [
   {
     name: "Базовий",
-    price: "4 900",
+    price: "5 400",
     oldPrice: "8 000",
-    discountBadge: "-39%",
     features: [
       { text: "Доступ до матеріалів на 1 місяць", included: true },
       { text: "Усі відеоуроки в записі", included: true },
@@ -38,9 +36,8 @@ const plans: PricingPlan[] = [
   },
   {
     name: "Преміум",
-    price: "6 000",
+    price: "8 600",
     oldPrice: "13 000",
-    discountBadge: "-54%",
     features: [
       { text: "Доступ до матеріалів на 2 місяці", included: true },
       { text: "Усі відеоуроки в записі", included: true },
@@ -77,20 +74,6 @@ export default function Pricing() {
     <section className={`section ${styles.pricing}`} id="pricing">
       <div className="section-container">
         <h2 className="section-title">Обери свій тариф</h2>
-
-        <div className={styles.blackFridayBanner}>
-          <div className={styles.bfBadge}>
-            <span className={styles.bfDot} />
-            BLACK FRIDAY · ЧОРНА П&apos;ЯТНИЦЯ
-          </div>
-          <p className={styles.bfHeadline}>
-            Святкові знижки <span className={styles.bfHighlight}>до -54%</span> на курс
-          </p>
-          <p className={styles.bfSubtext}>
-            Встигни забрати тариф за найвигіднішою ціною року — пропозиція обмежена
-          </p>
-        </div>
-
         <div className={styles.grid}>
           {plans.map((plan, i) => (
             <div
@@ -110,18 +93,12 @@ export default function Pricing() {
               
               <div className={styles.priceContainer}>
                 {plan.oldPrice && (
-                  <div className={styles.oldPriceRow}>
-                    <span className={styles.oldPrice}>{plan.oldPrice} грн</span>
-                    {plan.discountBadge && (
-                      <span className={styles.discountPill}>{plan.discountBadge}</span>
-                    )}
-                  </div>
+                  <span className={styles.oldPrice}>{plan.oldPrice} грн</span>
                 )}
                 <div className={styles.priceBlock}>
                   <span className={styles.price}>{plan.price}</span>
                   <span className={styles.currency}>грн</span>
                 </div>
-                <span className={styles.bfPriceTag}>Ціна Чорної п&apos;ятниці</span>
               </div>
 
               <ul className={styles.features}>

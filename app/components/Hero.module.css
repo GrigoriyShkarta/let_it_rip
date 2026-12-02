@@ -52,53 +52,6 @@
   animation: fadeInUp 1s ease forwards;
 }
 
-.bfBanner {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 20px;
-  margin-bottom: 24px;
-  border-radius: 100px;
-  background: linear-gradient(135deg, rgba(255, 60, 60, 0.18), rgba(15, 15, 15, 0.8));
-  border: 1px solid rgba(255, 60, 60, 0.45);
-  color: #ff7b7b;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 0 24px rgba(255, 60, 60, 0.2);
-  cursor: pointer;
-  transition: all var(--transition-base);
-}
-
-.bfBanner:hover {
-  transform: translateY(-2px);
-  border-color: #ff5252;
-  color: var(--color-white);
-  box-shadow: 0 0 32px rgba(255, 60, 60, 0.35);
-}
-
-.bfDot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #ff3c3c;
-  box-shadow: 0 0 10px #ff3c3c;
-  animation: bfPulse 1.6s ease-in-out infinite;
-}
-
-@keyframes bfPulse {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.45;
-    transform: scale(0.8);
-  }
-}
-
 .tagline {
   font-size: 0.9rem;
   text-transform: uppercase;
@@ -262,13 +215,6 @@
 }
 
 @media (max-width: 480px) {
-  .bfBanner {
-    font-size: 0.68rem;
-    letter-spacing: 1.4px;
-    padding: 7px 14px;
-    margin-bottom: 18px;
-  }
-
   .tagline {
     font-size: 0.9rem;
     font-weight: 500;

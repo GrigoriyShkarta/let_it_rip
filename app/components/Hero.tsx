@@ -35,10 +35,6 @@ export default function Hero() {
       </div>
 
       <div className={styles.content}>
-        <button className={styles.bfBanner} onClick={scrollToPrice} type="button">
-          <span className={styles.bfDot} />
-          <span>BLACK FRIDAY · Знижки до -54%</span>
-        </button>
         <p className={styles.tagline}>Онлайн-курс з екстремального вокалу</p>
         <h1 className={styles.title}>LET IT RIP</h1>
         <p className={styles.subtitle}>
